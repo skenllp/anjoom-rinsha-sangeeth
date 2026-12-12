@@ -46,7 +46,7 @@
      --------------------------------------------------------- */
   var music = doc.getElementById('sgMusic');
   var musicBtn = doc.getElementById('sgMusicBtn');
-  var MUSIC_VOL = 0.72;
+  var MUSIC_VOL = 0.5;          /* this track is mastered loud; 0.5 keeps it gentle */
   var musicWanted = true;          /* false once the guest pauses it themselves */
   var hiddenPause = false;
   var fadeTimer = 0;

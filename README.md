@@ -30,4 +30,4 @@ Fallbacks: if the film can't play, the open-door frame is shown and the invitati
 Change `og:url`, `og:image` and `twitter:image` in `index.html` to absolute URLs on your domain (WhatsApp prefers absolute links).
 
 ## Music
-`assets/audio/music.mp3` (the original track) starts with the tap on "Open Invitation" and loops softly. The opening film is muted so the song carries the sound from the very first moment. It pauses when the phone is locked or the tab is hidden; the gold-ringed disc at the bottom left plays / pauses it. Swap the file (same name) to change the song.
+`assets/audio/music.m4a` (Dandelions — Ruth B., supplied by the couple) starts with the tap on "Open Invitation" and loops softly. The opening film is muted so the song carries the sound from the very first moment. It pauses when the phone is locked or the tab is hidden; the gold-ringed disc at the bottom left plays / pauses it. To change the song, replace this file (or update the `src` of `#sgMusic` in index.html).
