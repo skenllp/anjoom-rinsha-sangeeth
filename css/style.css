@@ -444,13 +444,13 @@ button { font: inherit; }
 .sg-title {
   width: min(90%, 440px);
   margin: clamp(10px, 3vw, 18px) auto 0;
-  --sg-mask: url("../assets/sangeet/sangeet-title.png");
+  --sg-mask: url("../assets/sangeet/sangeet-title.webp");
   filter: drop-shadow(0 8px 26px rgba(0, 0, 0, .5));
 }
 
 .sg-title img {
   width: 100%;
-  aspect-ratio: 1400 / 586;
+  aspect-ratio: 1100 / 460;
 }
 
 .sg-names {
@@ -610,7 +610,7 @@ button { font: inherit; }
   width: 17%;
   margin-left: -8.5%;
   aspect-ratio: 363 / 1015;
-  background: url("../assets/sangeet/hanging-lanterns.png") 48.47% 0 / 334.2% 100% no-repeat;
+  background: url("../assets/sangeet/hanging-lanterns.webp") 48.47% 0 / 334.2% 100% no-repeat;
   transform-origin: 50% 0;
   pointer-events: none;
   opacity: 0;
@@ -646,7 +646,7 @@ button { font: inherit; }
 .sg-div {
   width: min(74%, 300px);
   margin: clamp(18px, 5vw, 28px) auto;
-  --sg-mask: url("../assets/sangeet/gold-divider.png");
+  --sg-mask: url("../assets/sangeet/gold-divider.webp");
 }
 
 .sg-div img {
@@ -1268,13 +1268,13 @@ button { font: inherit; }
 
 .sg-cover__title {
   width: min(80%, 330px);
-  --sg-mask: url("../assets/sangeet/sangeet-title.png");
+  --sg-mask: url("../assets/sangeet/sangeet-title.webp");
   filter: drop-shadow(0 6px 20px rgba(0, 0, 0, .65));
 }
 
 .sg-cover__title img {
   width: 100%;
-  aspect-ratio: 1400 / 586;
+  aspect-ratio: 1100 / 460;
 }
 
 .sg-cover__names {
@@ -1351,3 +1351,125 @@ button { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .sg-cover > *, .sg-cover .sg-btn { opacity: 1; transform: none; animation: none !important; }
 }
+
+/* ============================================================
+   15 · MUSIC CONTROL  (emerald disc, gold ring)
+   ============================================================ */
+.sg-music {
+  position: fixed;
+  z-index: 50;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(18px, calc(env(safe-area-inset-bottom) + 8px));
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--sg-gold);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #115B50, #062D28 70%);
+  color: var(--sg-gold-lt);
+  cursor: pointer;
+  box-shadow: 0 8px 22px -8px rgba(0, 0, 0, .8), inset 0 0 0 3px #062D28, inset 0 0 0 4px rgba(212, 175, 55, .4);
+  opacity: 0;
+  transform: translateY(10px) scale(.9);
+  transition: opacity .9s var(--sg-ease), transform .9s var(--sg-ease), box-shadow .4s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sg-music[hidden] { display: none; }
+
+.sg-music.is-visible {
+  opacity: .92;
+  transform: none;
+}
+
+.sg-music:hover,
+.sg-music:focus-visible {
+  opacity: 1;
+  outline: none;
+  box-shadow: 0 8px 22px -8px rgba(0, 0, 0, .8), 0 0 18px -2px rgba(212, 175, 55, .6), inset 0 0 0 3px #062D28, inset 0 0 0 4px rgba(212, 175, 55, .6);
+}
+
+.sg-music__ring {
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, .45);
+  opacity: 0;
+}
+
+.sg-music.is-playing .sg-music__ring {
+  animation: sg-music-ring 2.8s ease-out infinite;
+}
+
+@keyframes sg-music-ring {
+  0% { transform: scale(.9); opacity: .8; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+
+.sg-music__note {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sg-music__bars {
+  position: absolute;
+  bottom: 9px;
+  left: 50%;
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  height: 7px;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity .4s;
+}
+
+.sg-music__bars i {
+  width: 2px;
+  height: 100%;
+  background: var(--sg-gold);
+  border-radius: 1px;
+  transform-origin: bottom;
+  animation: sg-music-bar 1s ease-in-out infinite alternate;
+}
+
+.sg-music__bars i:nth-child(2) { animation-delay: -.35s; }
+.sg-music__bars i:nth-child(3) { animation-delay: -.7s; }
+
+@keyframes sg-music-bar {
+  from { transform: scaleY(.3); }
+  to { transform: scaleY(1); }
+}
+
+.sg-music.is-playing .sg-music__bars { opacity: 1; }
+.sg-music.is-playing .sg-music__note { transform: translateY(-3px); }
+
+/* muted state: a thin gold slash across the note */
+.sg-music__slash {
+  position: absolute;
+  width: 26px;
+  height: 1.5px;
+  background: var(--sg-gold-lt);
+  transform: rotate(-45deg);
+  box-shadow: 0 0 0 1.5px #062D28;
+  transition: opacity .3s;
+}
+
+.sg-music.is-playing .sg-music__slash { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sg-music__ring, .sg-music__bars i { animation: none !important; }
+}
+
+/* waiting for the film to buffer after the tap */
+.is-loading .sg-cover { cursor: progress; }
+.is-loading .sg-cover .sg-btn { pointer-events: none; }
+.is-loading .sg-cover .sg-btn::after { animation-duration: 1.4s; animation-delay: 0s; }
+.is-loading .sg-cover__hint { opacity: 0 !important; transition: opacity .4s; }

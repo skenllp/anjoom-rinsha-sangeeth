@@ -32,7 +32,7 @@
 
   <!-- Only what the first screen needs -->
   <link rel="preload" as="image" href="assets/sangeet/doors-closed.webp" type="image/webp" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/sangeet/sangeet-title.png" type="image/png">
+  <link rel="preload" as="image" href="assets/sangeet/sangeet-title.webp" type="image/webp">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/great-vibes-latin-400-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/marcellus-latin-400-normal.woff2" crossorigin>
 
@@ -84,7 +84,7 @@
         <div class="sg-cover" id="sgCover">
           <p class="sg-cover__top">You are invited</p>
           <h1 class="sg-cover__title sg-shine">
-            <img src="assets/sangeet/sangeet-title.png" alt="Sangeet Night" width="1400" height="586" decoding="async">
+            <img src="assets/sangeet/sangeet-title.webp" alt="Sangeet Night" width="1100" height="460" decoding="async">
           </h1>
           <p class="sg-cover__names">Anjoom <span class="amp">&amp;</span> Rinsha</p>
           <p class="sg-cover__date">Sunday · 27 December 2026</p>
@@ -111,7 +111,7 @@
         <div class="sg-hero__inner">
           <p class="sg-eyebrow sg-h sg-h--1">An Evening of Music, Love &amp; Celebration</p>
           <h2 class="sg-title sg-shine sg-h sg-h--2">
-            <img id="sgTitleImg" data-src="assets/sangeet/sangeet-title.png" alt="Sangeet Night" width="1400" height="586"
+            <img id="sgTitleImg" data-src="assets/sangeet/sangeet-title.webp" alt="Sangeet Night" width="1100" height="460"
               decoding="async">
           </h2>
           <p class="sg-names sg-h sg-h--3">Anjoom <span class="amp">&amp;</span> Rinsha</p>
@@ -126,7 +126,7 @@
 
       <!-- INVITATION -->
       <section class="sg-sec sg-frame sg-invite" id="sgInvite" data-rv aria-label="Invitation">
-        <img class="sg-floral" src="assets/sangeet/floral-corners.png" alt="" width="1400" height="653" loading="lazy"
+        <img class="sg-floral" src="assets/sangeet/floral-corners.webp" alt="" width="1400" height="653" loading="lazy"
           decoding="async">
         <div class="sg-lantern" aria-hidden="true"></div>
         <div class="sg-particles" aria-hidden="true" data-count="12" data-rise="-90"></div>
@@ -135,14 +135,14 @@
           <p class="sg-lead sg-rv" style="--i:0">Together with our beloved families,</p>
 
           <div class="sg-div sg-shine sg-rv" style="--i:1" aria-hidden="true">
-            <img src="assets/sangeet/gold-divider.png" alt="" width="1400" height="287" loading="lazy" decoding="async">
+            <img src="assets/sangeet/gold-divider.webp" alt="" width="1400" height="287" loading="lazy" decoding="async">
           </div>
 
           <p class="sg-body sg-rv" style="--i:2">We warmly invite you to an enchanting evening filled with music, laughter,
             love and unforgettable memories as we celebrate the beautiful journey of</p>
 
           <div class="sg-div sg-div--sm sg-shine sg-rv" style="--i:3" aria-hidden="true">
-            <img src="assets/sangeet/gold-divider.png" alt="" width="1400" height="287" loading="lazy" decoding="async">
+            <img src="assets/sangeet/gold-divider.webp" alt="" width="1400" height="287" loading="lazy" decoding="async">
           </div>
 
           <p class="sg-couple sg-rv" style="--i:4">
@@ -189,13 +189,13 @@
             href="https://www.google.com/maps/search/?api=1&amp;query=PT+Bungalow+Mankada">
             <svg class="ico" aria-hidden="true"><use href="#i-pin"></use></svg> Get Directions
           </a>
-          <a class="sg-btn" href="assets/sangeet/sangeet-night.ics" download="Sangeet-Night-Anjoom-Rinsha.ics">
+          <a class="sg-btn" href="assets/sangeet/sangeet-night.ics" download="Anjoom-Rinsha-Sangeeth.ics">
             <svg class="ico" aria-hidden="true"><use href="#i-calendar"></use></svg> Add to Calendar
           </a>
         </div>
 
         <div class="sg-instruments sg-rv-media" aria-hidden="true">
-          <img src="assets/sangeet/musical-instruments.png" alt="" width="1200" height="743" loading="lazy"
+          <img src="assets/sangeet/musical-instruments.webp" alt="" width="1200" height="743" loading="lazy"
             decoding="async">
         </div>
       </section>
@@ -203,7 +203,7 @@
       <!-- CLOSING -->
       <section class="sg-sec sg-frame sg-closing" id="sgClosing" data-rv aria-label="With love">
         <div class="sg-twinkle" aria-hidden="true"></div>
-        <img class="sg-curtain" src="assets/sangeet/emerald-curtain.png" alt="" width="1800" height="600" loading="lazy"
+        <img class="sg-curtain" src="assets/sangeet/emerald-curtain.webp" alt="" width="1800" height="600" loading="lazy"
           decoding="async">
         <div class="sg-particles" aria-hidden="true" data-count="14" data-rise="-200"></div>
 
@@ -212,7 +212,7 @@
               celebration begin.</span></p>
 
           <div class="sg-div sg-shine sg-rv" style="--i:1" aria-hidden="true">
-            <img src="assets/sangeet/gold-divider.png" alt="" width="1400" height="287" loading="lazy" decoding="async">
+            <img src="assets/sangeet/gold-divider.webp" alt="" width="1400" height="287" loading="lazy" decoding="async">
           </div>
 
           <p class="sg-wish sg-rv" style="--i:2"><span>We look forward to celebrating</span><span>this beautiful evening with
@@ -231,6 +231,19 @@
 
     </main>
   </div>
+
+  <!-- background music: starts softly after the doors open -->
+  <audio id="sgMusic" src="assets/audio/music.mp3" preload="none" loop playsinline></audio>
+  <button id="sgMusicBtn" class="sg-music" type="button" aria-pressed="false" aria-label="Play music" hidden>
+    <span class="sg-music__ring" aria-hidden="true"></span>
+    <svg class="sg-music__note" viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M24 46V15l26-6v31M24 26l26-6" />
+      <circle cx="17" cy="46" r="7" />
+      <circle cx="43" cy="40" r="7" />
+    </svg>
+    <span class="sg-music__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="sg-music__slash" aria-hidden="true"></span>
+  </button>
 
   <noscript>
     <style>

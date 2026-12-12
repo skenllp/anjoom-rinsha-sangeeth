@@ -25,7 +25,7 @@
 
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  var HOLD_FINAL_FRAME_MS = 750;   /* hold the open doors before the crossfade */
+  var HOLD_FINAL_FRAME_MS = 450;   /* hold the open doors before the crossfade */
   var SCENE_FADE_MS = 1800;        /* matches .sg-scroll opacity transition    */
   var START_TIMEOUT_MS = 9000;     /* film never started → open-door still     */
   var STALL_LIMIT = 3;             /* × 2.5 s without progress → continue       */
@@ -39,6 +39,98 @@
   var assetsPromise = null;
 
   function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+
+
+  /* ---------------------------------------------------------
+     background music · never plays over the film's own sound
+     --------------------------------------------------------- */
+  var music = doc.getElementById('sgMusic');
+  var musicBtn = doc.getElementById('sgMusicBtn');
+  var MUSIC_VOL = 0.72;
+  var musicWanted = true;          /* false once the guest pauses it themselves */
+  var hiddenPause = false;
+  var fadeTimer = 0;
+  var musicStarted = false;
+
+  function setMusicUi(on) {
+    if (!musicBtn) return;
+    musicBtn.classList.toggle('is-playing', on);
+    musicBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    musicBtn.setAttribute('aria-label', on ? 'Pause music' : 'Play music');
+  }
+
+  /* called inside the Enter tap: unlocks audio on iOS / Safari without sound */
+  function primeMusic() {
+    if (!music) return;
+    music.preload = 'auto';
+    music.muted = true;
+    var p;
+    try { p = music.play(); } catch (e) { return; }
+    var stop = function () {
+      if (musicStarted) return;                /* the real playback already began — leave it */
+      try { music.pause(); music.currentTime = 0; } catch (e) {}
+      music.muted = false;
+    };
+    if (p && p.then) p.then(stop, function () { music.muted = false; }); else stop();
+  }
+
+  function fadeIn() {
+    clearInterval(fadeTimer);
+    var t0 = Date.now();
+    fadeTimer = setInterval(function () {
+      var k = Math.min(1, (Date.now() - t0) / 2200);
+      try { music.volume = MUSIC_VOL * k; } catch (e) {}
+      if (k >= 1) clearInterval(fadeTimer);
+    }, 80);
+  }
+
+  function playMusic(fade) {
+    if (!music) return;
+    musicStarted = true;
+    music.muted = false;
+    try { music.volume = fade ? 0 : MUSIC_VOL; } catch (e) {}
+    var p;
+    try { p = music.play(); } catch (e) { return; }
+    var ok = function () { setMusicUi(true); if (fade) fadeIn(); };
+    if (p && p.then) {
+      p.then(ok).catch(function () {
+        /* blocked: start on the guest's next touch */
+        setMusicUi(false);
+        try { music.volume = MUSIC_VOL; } catch (e) {}
+        var unlock = function () {
+          doc.removeEventListener('pointerdown', unlock, true);
+          if (musicWanted && music.paused) music.play().then(function () { setMusicUi(true); }, function () {});
+        };
+        doc.addEventListener('pointerdown', unlock, true);
+      });
+    } else ok();
+  }
+
+  function showMusic() {
+    if (!musicBtn) return;
+    musicBtn.hidden = false;
+    requestAnimationFrame(function () { musicBtn.classList.add('is-visible'); });
+  }
+
+  if (musicBtn) musicBtn.addEventListener('click', function () {
+    if (music.paused) { musicWanted = true; playMusic(false); }
+    else { musicWanted = false; music.pause(); setMusicUi(false); }
+  });
+
+  if (music) {
+    music.addEventListener('play', function () { setMusicUi(true); });
+    music.addEventListener('pause', function () { setMusicUi(false); });
+    /* pause while the phone is locked / the tab is in the background */
+    doc.addEventListener('visibilitychange', function () {
+      if (state !== 'scene') return;
+      if (doc.hidden) {
+        if (!music.paused) { hiddenPause = true; music.pause(); }
+      } else if (hiddenPause && musicWanted) {
+        hiddenPause = false;
+        playMusic(true);
+      }
+    });
+  }
 
   /* ---------------------------------------------------------
      first-scene images · loaded + decoded while the film plays
@@ -198,6 +290,7 @@
     if (state !== 'intro' || sceneShown) return;
     clearInterval(stallTimer);
     hideSkip();
+    liftCover();
     try { video.pause(); } catch (e) {}
     openFrame.hidden = false;
     openFrame.removeAttribute('loading');
@@ -206,8 +299,14 @@
     toScene(900);
   }
 
+  function liftCover() {
+    root.classList.remove('is-loading');
+    root.classList.add('is-playing');                            /* cover text fades away */
+  }
+
   video.addEventListener('playing', function () {
     if (state !== 'intro') return;
+    liftCover();
     playing = true;
     watchStall();
     setTimeout(showSkip, SKIP_DELAY_MS);
@@ -254,6 +353,7 @@
     sceneShown = true;
     clearInterval(stallTimer);
     hideSkip();
+    liftCover();
     var assets = loadSceneAssets();
 
     setTimeout(function () {
@@ -264,6 +364,10 @@
 
         root.classList.add('is-scene');                          /* 1 · crossfade (CSS)      */
         setTimeout(function () { root.classList.add('is-hero-ready'); }, reduceMotion ? 0 : 500);
+        setTimeout(function () {                                  /* music, after the film's sound */
+          showMusic();
+          if (musicWanted) playMusic(true);
+        }, reduceMotion ? 300 : 900);
                                                                   /* 2 · overlay, title, names */
         setTimeout(function () {                                  /* 3 · release the film     */
           intro.hidden = true;
@@ -281,10 +385,18 @@
   function enter() {
     if (state !== 'cover') return;
     state = 'intro';
-    root.classList.add('is-playing');                            /* cover text fades away */
+    primeMusic();
+
+    /* keep the cover up until the film really moves — no frozen or black beat */
+    if (video.readyState < 3) {
+      root.classList.add('is-loading');
+      enterBtn.textContent = 'Opening the doors\u2026';
+      enterBtn.setAttribute('aria-busy', 'true');
+    }
     loadSceneAssets();
 
     if (reduceMotion || videoBroken || video.networkState === 3 || video.error) {
+      liftCover();
       openFrame.hidden = false;
       openFrame.classList.add('is-on');
       toScene(700);

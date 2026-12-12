@@ -15,6 +15,8 @@ Directions: https://www.google.com/maps/search/?api=1&query=PT+Bungalow+Mankada
 3. On the film's real `ended` event the open doors hold briefly, then crossfade into the garden hero (title PNG, names, date, scroll cue).
 4. Invitation → Event details (Get Directions, Add to Calendar) → Closing (curtain, fairy lights, Back to Top).
 
+The opening film is trimmed to 6 seconds (the doors are fully open by ~5 s); sound fades out at the cut.
+
 Fallbacks: if the film can't play, the open-door frame is shown and the invitation continues. `prefers-reduced-motion` skips the film.
 
 ## Files
@@ -27,5 +29,5 @@ Fallbacks: if the film can't play, the open-door frame is shown and the invitati
 ## Before going live
 Change `og:url`, `og:image` and `twitter:image` in `index.html` to absolute URLs on your domain (WhatsApp prefers absolute links).
 
-## Optional
-No background music is included (the film has its own sound). Send a track if you'd like one added.
+## Music
+`assets/audio/music.mp3` (the original track) loops softly in the background. It stays silent while the opening film plays its own sound, fades in once the doors open, and pauses when the phone is locked or the tab is hidden. The gold-ringed disc at the bottom left plays / pauses it. Swap the file (same name) to change the song.
