@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Anjoom & Rinsha//Sangeet Night//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:sangeet-night-20261227@anjoom-rinsha-wedding
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Kolkata:20261227T173000
+SUMMARY:Sangeet Night — Anjoom & Rinsha
+LOCATION:PT Bungalow\, Mankada
+DESCRIPTION:An Evening of Music\, Love & Celebration. 5:30 PM onwards.\nDirections: https://www.google.com/maps/search/?api=1&query=PT+Bungalow+Mankada
+URL:https://www.google.com/maps/search/?api=1&query=PT+Bungalow+Mankada
+END:VEVENT
+END:VCALENDAR

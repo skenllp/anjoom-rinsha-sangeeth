@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#062D28">
+  <title>Sangeet Night | Anjoom &amp; Rinsha · 27 December 2026</title>
+  <meta name="description"
+    content="An evening of music, love & celebration. Sangeet Night of Anjoom Irshad & Rinsha Pulikkal — Sunday, 27 December 2026, 5:30 PM onwards at PT Bungalow, Mankada.">
+
+  <!-- Social share preview (WhatsApp / Facebook / Telegram / iMessage).
+       Once the final domain is known, change ./og.jpg and ./ to absolute URLs
+       (e.g. https://your-domain.com/og.jpg) — WhatsApp prefers absolute links. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Anjoom &amp; Rinsha · Sangeet Night">
+  <meta property="og:title" content="Sangeet Night | Anjoom &amp; Rinsha">
+  <meta property="og:description" content="An Evening of Music, Love &amp; Celebration · Sunday, 27 December 2026 · PT Bungalow, Mankada">
+  <meta property="og:url" content="./">
+  <meta property="og:image" content="./og.jpg">
+  <meta property="og:image:secure_url" content="./og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sangeet Night — Anjoom &amp; Rinsha, Sunday 27 December 2026">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sangeet Night | Anjoom &amp; Rinsha">
+  <meta name="twitter:description" content="An Evening of Music, Love &amp; Celebration · Sunday, 27 December 2026">
+  <meta name="twitter:image" content="./og.jpg">
+  <link rel="icon" type="image/png" href="assets/sangeet/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/sangeet/icon-180.png">
+
+  <!-- Only what the first screen needs -->
+  <link rel="preload" as="image" href="assets/sangeet/doors-closed.webp" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/sangeet/sangeet-title.png" type="image/png">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/great-vibes-latin-400-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/marcellus-latin-400-normal.woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-lotus" viewBox="0 0 64 64">
+        <rect x="19" y="19" width="26" height="26" rx="2" />
+        <rect x="19" y="19" width="26" height="26" rx="2" transform="rotate(45 32 32)" />
+        <circle cx="32" cy="32" r="4.5" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 64 64">
+        <path d="M32 58s18-17.4 18-30A18 18 0 1014 28c0 12.6 18 30 18 30z" />
+        <circle cx="32" cy="27" r="6.5" />
+      </symbol>
+      <symbol id="i-calendar" viewBox="0 0 64 64">
+        <rect x="9" y="14" width="46" height="42" rx="5" />
+        <path d="M9 27h46M21 8v11M43 8v11" />
+        <circle cx="22" cy="38" r="2.4" fill="currentColor" stroke="none" />
+        <circle cx="32" cy="38" r="2.4" fill="currentColor" stroke="none" />
+        <circle cx="42" cy="38" r="2.4" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="i-up" viewBox="0 0 64 64">
+        <path d="M32 50V14M18 28l14-14 14 14" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="sangeet-experience" class="is-visible">
+    <div class="sg-backdrop" aria-hidden="true"></div>
+
+    <!-- ===== 1 · COVER + OPENING FILM (9:16) ===== -->
+    <div class="sg-intro" id="sgIntro">
+      <div class="sg-intro__frame">
+        <img class="sg-intro__poster" src="assets/sangeet/doors-closed.webp" alt="" width="720" height="1280"
+          fetchpriority="high" decoding="async">
+        <video id="sgVideo" class="sg-intro__video" playsinline webkit-playsinline preload="auto"
+          poster="assets/sangeet/doors-closed.webp" disablepictureinpicture disableremoteplayback
+          x-webkit-airplay="deny" tabindex="-1" aria-hidden="true">
+          <source src="assets/sangeet/sangeet-opening.mp4" type="video/mp4">
+        </video>
+        <img id="sgOpenFrame" class="sg-intro__open" src="assets/sangeet/doors-open.webp" alt="" width="720" height="1280"
+          decoding="async" loading="lazy" hidden>
+
+        <div class="sg-cover" id="sgCover">
+          <p class="sg-cover__top">You are invited</p>
+          <h1 class="sg-cover__title sg-shine">
+            <img src="assets/sangeet/sangeet-title.png" alt="Sangeet Night" width="1400" height="586" decoding="async">
+          </h1>
+          <p class="sg-cover__names">Anjoom <span class="amp">&amp;</span> Rinsha</p>
+          <p class="sg-cover__date">Sunday · 27 December 2026</p>
+          <button class="sg-btn" id="sgEnter" type="button">Enter the Celebration</button>
+          <p class="sg-cover__hint" aria-hidden="true">Tap to open the doors</p>
+        </div>
+      </div>
+      <button id="sgSkip" class="sg-skip" type="button">Skip Intro</button>
+    </div>
+
+    <!-- ===== 2 · THE INVITATION SCROLL ===== -->
+    <main class="sg-scroll" id="sgScroll" tabindex="-1">
+
+      <!-- HERO -->
+      <section class="sg-sec sg-frame sg-hero" id="sgHero" aria-label="Sangeet Night">
+        <div class="sg-hero__bg" id="sgHeroBg" aria-hidden="true">
+          <img id="sgHeroImg" data-src="assets/sangeet/cinematic-sangeet-bg.webp" alt="" width="1086" height="1448"
+            decoding="async">
+        </div>
+        <div class="sg-hero__shade" aria-hidden="true"></div>
+        <div class="sg-hero__glow" aria-hidden="true"></div>
+        <div class="sg-particles" aria-hidden="true" data-count="18" data-rise="-300"></div>
+
+        <div class="sg-hero__inner">
+          <p class="sg-eyebrow sg-h sg-h--1">An Evening of Music, Love &amp; Celebration</p>
+          <h2 class="sg-title sg-shine sg-h sg-h--2">
+            <img id="sgTitleImg" data-src="assets/sangeet/sangeet-title.png" alt="Sangeet Night" width="1400" height="586"
+              decoding="async">
+          </h2>
+          <p class="sg-names sg-h sg-h--3">Anjoom <span class="amp">&amp;</span> Rinsha</p>
+          <p class="sg-date sg-h sg-h--4"><time datetime="2026-12-27">Sunday, 27 December 2026</time></p>
+        </div>
+
+        <button class="sg-cue sg-h sg-h--5" type="button" data-sg-scroll="#sgInvite" aria-label="Scroll to the invitation">
+          <span>Scroll</span>
+          <span class="sg-cue__rail" aria-hidden="true"><span class="sg-cue__dot"></span></span>
+        </button>
+      </section>
+
+      <!-- INVITATION -->
+      <section class="sg-sec sg-frame sg-invite" id="sgInvite" data-rv aria-label="Invitation">
+        <img class="sg-floral" src="assets/sangeet/floral-corners.png" alt="" width="1400" height="653" loading="lazy"
+          decoding="async">
+        <div class="sg-lantern" aria-hidden="true"></div>
+        <div class="sg-particles" aria-hidden="true" data-count="12" data-rise="-90"></div>
+
+        <div class="sg-invite__body">
+          <p class="sg-lead sg-rv" style="--i:0">Together with our beloved families,</p>
+
+          <div class="sg-div sg-shine sg-rv" style="--i:1" aria-hidden="true">
+            <img src="assets/sangeet/gold-divider.png" alt="" width="1400" height="287" loading="lazy" decoding="async">
+          </div>
+
+          <p class="sg-body sg-rv" style="--i:2">We warmly invite you to an enchanting evening filled with music, laughter,
+            love and unforgettable memories as we celebrate the beautiful journey of</p>
+
+          <div class="sg-div sg-div--sm sg-shine sg-rv" style="--i:3" aria-hidden="true">
+            <img src="assets/sangeet/gold-divider.png" alt="" width="1400" height="287" loading="lazy" decoding="async">
+          </div>
+
+          <p class="sg-couple sg-rv" style="--i:4">
+            <span class="sg-couple__n">Anjoom Irshad</span>
+            <span class="sg-couple__amp" aria-hidden="true">&amp;</span>
+            <span class="sg-couple__n">Rinsha Pulikkal</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- EVENT DETAILS -->
+      <section class="sg-sec sg-frame sg-details" id="sgDetails" data-rv aria-label="Event details">
+        <div class="sg-particles" aria-hidden="true" data-count="10" data-rise="-80"></div>
+
+        <div class="sg-arch sg-rv">
+          <svg class="sg-arch__svg" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="sgArchFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#115B50" stop-opacity=".55" />
+                <stop offset="1" stop-color="#062D28" stop-opacity=".25" />
+              </linearGradient>
+            </defs>
+            <path d="M1.5 139V62C1.5 40 30 26 50 1.5 70 26 98.5 40 98.5 62V139Z" fill="url(#sgArchFill)" stroke="#D4AF37"
+              stroke-width="1.6" />
+            <path d="M5 139V63C5 43 31.5 30 50 7 68.5 30 95 43 95 63V139Z" fill="none" stroke="#D4AF37" stroke-opacity=".42"
+              stroke-width="1" />
+          </svg>
+
+          <div class="sg-arch__body">
+            <svg class="ico sg-arch__crown" aria-hidden="true"><use href="#i-lotus"></use></svg>
+            <h2 class="sg-arch__title">Sangeet Night</h2>
+            <span class="sg-rule" aria-hidden="true"></span>
+            <p class="sg-day">Sunday</p>
+            <p class="sg-dateline"><time datetime="2026-12-27">27 December 2026</time></p>
+            <span class="sg-rule" aria-hidden="true"></span>
+            <p class="sg-fact sg-fact--stack"><small>Time</small><span>5:30 PM onwards</span></p>
+            <span class="sg-rule" aria-hidden="true"></span>
+            <p class="sg-fact sg-fact--stack"><small>Venue</small><span>PT Bungalow, Mankada</span></p>
+          </div>
+        </div>
+
+        <div class="sg-actions sg-rv" style="--i:1">
+          <a class="sg-btn sg-btn--solid" target="_blank" rel="noopener"
+            href="https://www.google.com/maps/search/?api=1&amp;query=PT+Bungalow+Mankada">
+            <svg class="ico" aria-hidden="true"><use href="#i-pin"></use></svg> Get Directions
+          </a>
+          <a class="sg-btn" href="assets/sangeet/sangeet-night.ics" download="Sangeet-Night-Anjoom-Rinsha.ics">
+            <svg class="ico" aria-hidden="true"><use href="#i-calendar"></use></svg> Add to Calendar
+          </a>
+        </div>
+
+        <div class="sg-instruments sg-rv-media" aria-hidden="true">
+          <img src="assets/sangeet/musical-instruments.png" alt="" width="1200" height="743" loading="lazy"
+            decoding="async">
+        </div>
+      </section>
+
+      <!-- CLOSING -->
+      <section class="sg-sec sg-frame sg-closing" id="sgClosing" data-rv aria-label="With love">
+        <div class="sg-twinkle" aria-hidden="true"></div>
+        <img class="sg-curtain" src="assets/sangeet/emerald-curtain.png" alt="" width="1800" height="600" loading="lazy"
+          decoding="async">
+        <div class="sg-particles" aria-hidden="true" data-count="14" data-rise="-200"></div>
+
+        <div class="sg-closing__inner">
+          <p class="sg-verse sg-rv" style="--i:0"><span>Let the music play,</span><span>the laughter flow,</span><span>and the
+              celebration begin.</span></p>
+
+          <div class="sg-div sg-shine sg-rv" style="--i:1" aria-hidden="true">
+            <img src="assets/sangeet/gold-divider.png" alt="" width="1400" height="287" loading="lazy" decoding="async">
+          </div>
+
+          <p class="sg-wish sg-rv" style="--i:2"><span>We look forward to celebrating</span><span>this beautiful evening with
+              you.</span></p>
+
+          <p class="sg-with sg-rv" style="--i:3">With Love,</p>
+          <p class="sg-sign sg-rv" style="--i:4">Anjoom &amp; Rinsha</p>
+
+          <div class="sg-closing__actions sg-rv" style="--i:5">
+            <button class="sg-btn sg-totop" type="button" data-sg-scroll="#sgHero">
+              <svg class="ico" aria-hidden="true"><use href="#i-up"></use></svg> Back to Top
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <noscript>
+    <style>
+      .sg-intro { display: none !important }
+      .sg-scroll { opacity: 1 !important; pointer-events: auto !important }
+      .sg-hero .sg-h, .sg-rv, .sg-floral, .sg-lantern, .sg-curtain, .sg-instruments, .sg-hero__shade { opacity: 1 !important; transform: none !important }
+    </style>
+  </noscript>
+
+  <script src="js/main.js" defer></script>
+</body>
+
+</html>
