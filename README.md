@@ -11,7 +11,7 @@ Directions: https://www.google.com/maps/search/?api=1&query=PT+Bungalow+Mankada
 
 ## Flow
 1. Cover: the first frame of the opening film (closed doors) with the title, names, date and "Enter the Celebration".
-2. Tap: the film `assets/sangeet/sangeet-opening.mp4` plays once, with its own sound, full screen 9:16 (emerald surround on desktop). Skip Intro appears after a moment.
+2. Tap "Open Invitation": the song starts and the doors open (film, 6 s, muted so the song carries the sound). Skip Intro appears after a moment.
 3. On the film's real `ended` event the open doors hold briefly, then crossfade into the garden hero (title PNG, names, date, scroll cue).
 4. Invitation → Event details (Get Directions, Add to Calendar) → Closing (curtain, fairy lights, Back to Top).
 
@@ -30,4 +30,4 @@ Fallbacks: if the film can't play, the open-door frame is shown and the invitati
 Change `og:url`, `og:image` and `twitter:image` in `index.html` to absolute URLs on your domain (WhatsApp prefers absolute links).
 
 ## Music
-`assets/audio/music.mp3` (the original track) loops softly in the background. It stays silent while the opening film plays its own sound, fades in once the doors open, and pauses when the phone is locked or the tab is hidden. The gold-ringed disc at the bottom left plays / pauses it. Swap the file (same name) to change the song.
+`assets/audio/music.mp3` (the original track) starts with the tap on "Open Invitation" and loops softly. The opening film is muted so the song carries the sound from the very first moment. It pauses when the phone is locked or the tab is hidden; the gold-ringed disc at the bottom left plays / pauses it. Swap the file (same name) to change the song.

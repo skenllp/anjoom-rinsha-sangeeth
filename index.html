@@ -73,7 +73,7 @@
       <div class="sg-intro__frame">
         <img class="sg-intro__poster" src="assets/sangeet/doors-closed.webp" alt="" width="720" height="1280"
           fetchpriority="high" decoding="async">
-        <video id="sgVideo" class="sg-intro__video" playsinline webkit-playsinline preload="auto"
+        <video id="sgVideo" class="sg-intro__video" muted playsinline webkit-playsinline preload="auto"
           poster="assets/sangeet/doors-closed.webp" disablepictureinpicture disableremoteplayback
           x-webkit-airplay="deny" tabindex="-1" aria-hidden="true">
           <source src="assets/sangeet/sangeet-opening.mp4" type="video/mp4">
@@ -88,8 +88,8 @@
           </h1>
           <p class="sg-cover__names">Anjoom <span class="amp">&amp;</span> Rinsha</p>
           <p class="sg-cover__date">Sunday · 27 December 2026</p>
-          <button class="sg-btn" id="sgEnter" type="button">Enter the Celebration</button>
-          <p class="sg-cover__hint" aria-hidden="true">Tap to open the doors</p>
+          <button class="sg-btn" id="sgEnter" type="button">Open Invitation</button>
+          <p class="sg-cover__hint" aria-hidden="true">Tap to open the doors · sound on</p>
         </div>
       </div>
       <button id="sgSkip" class="sg-skip" type="button">Skip Intro</button>
@@ -219,7 +219,7 @@
               you.</span></p>
 
           <p class="sg-with sg-rv" style="--i:3">With Love,</p>
-          <p class="sg-sign sg-rv" style="--i:4">Anjoom &amp; Rinsha</p>
+          <p class="sg-sign sg-rv" style="--i:4">Anjoom <span class="amp">&amp;</span> Rinsha</p>
 
           <div class="sg-closing__actions sg-rv" style="--i:5">
             <button class="sg-btn sg-totop" type="button" data-sg-scroll="#sgHero">
@@ -232,8 +232,8 @@
     </main>
   </div>
 
-  <!-- background music: starts softly after the doors open -->
-  <audio id="sgMusic" src="assets/audio/music.mp3" preload="none" loop playsinline></audio>
+  <!-- background music: starts with the tap on "Open Invitation" -->
+  <audio id="sgMusic" src="assets/audio/music.mp3" preload="metadata" loop playsinline></audio>
   <button id="sgMusicBtn" class="sg-music" type="button" aria-pressed="false" aria-label="Play music" hidden>
     <span class="sg-music__ring" aria-hidden="true"></span>
     <svg class="sg-music__note" viewBox="0 0 64 64" aria-hidden="true">

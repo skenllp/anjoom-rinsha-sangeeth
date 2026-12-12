@@ -59,26 +59,12 @@
     musicBtn.setAttribute('aria-label', on ? 'Pause music' : 'Play music');
   }
 
-  /* called inside the Enter tap: unlocks audio on iOS / Safari without sound */
-  function primeMusic() {
-    if (!music) return;
-    music.preload = 'auto';
-    music.muted = true;
-    var p;
-    try { p = music.play(); } catch (e) { return; }
-    var stop = function () {
-      if (musicStarted) return;                /* the real playback already began — leave it */
-      try { music.pause(); music.currentTime = 0; } catch (e) {}
-      music.muted = false;
-    };
-    if (p && p.then) p.then(stop, function () { music.muted = false; }); else stop();
-  }
 
   function fadeIn() {
     clearInterval(fadeTimer);
     var t0 = Date.now();
     fadeTimer = setInterval(function () {
-      var k = Math.min(1, (Date.now() - t0) / 2200);
+      var k = Math.min(1, (Date.now() - t0) / 1400);
       try { music.volume = MUSIC_VOL * k; } catch (e) {}
       if (k >= 1) clearInterval(fadeTimer);
     }, 80);
@@ -122,7 +108,7 @@
     music.addEventListener('pause', function () { setMusicUi(false); });
     /* pause while the phone is locked / the tab is in the background */
     doc.addEventListener('visibilitychange', function () {
-      if (state !== 'scene') return;
+      if (state === 'cover') return;
       if (doc.hidden) {
         if (!music.paused) { hiddenPause = true; music.pause(); }
       } else if (hiddenPause && musicWanted) {
@@ -157,7 +143,10 @@
 
   /* warm the hero once the film has buffered (the film wins the network first) */
   function warmLater() {
-    var go = function () { setTimeout(loadSceneAssets, 400); };
+    var go = function () {
+      setTimeout(loadSceneAssets, 400);
+      if (music && music.preload !== 'auto') { music.preload = 'auto'; try { music.load(); } catch (e) {} }
+    };
     if (video.readyState >= 3) go();
     else {
       video.addEventListener('canplaythrough', go, { once: true });
@@ -262,8 +251,7 @@
     try { video.currentTime = 0; } catch (e) {}
     video.loop = false;
     video.controls = false;
-    video.muted = false;
-    video.volume = 1;
+    video.muted = true;                       /* the song plays over the film */
 
     function blocked() {
       /* sound refused → silent playback, otherwise continue without the film */
@@ -364,10 +352,6 @@
 
         root.classList.add('is-scene');                          /* 1 · crossfade (CSS)      */
         setTimeout(function () { root.classList.add('is-hero-ready'); }, reduceMotion ? 0 : 500);
-        setTimeout(function () {                                  /* music, after the film's sound */
-          showMusic();
-          if (musicWanted) playMusic(true);
-        }, reduceMotion ? 300 : 900);
                                                                   /* 2 · overlay, title, names */
         setTimeout(function () {                                  /* 3 · release the film     */
           intro.hidden = true;
@@ -385,7 +369,10 @@
   function enter() {
     if (state !== 'cover') return;
     state = 'intro';
-    primeMusic();
+
+    /* the song starts with the tap (inside the gesture, so phones allow it) */
+    showMusic();
+    if (musicWanted) playMusic(true);
 
     /* keep the cover up until the film really moves — no frozen or black beat */
     if (video.readyState < 3) {
